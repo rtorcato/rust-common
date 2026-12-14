@@ -8,7 +8,7 @@ Only the repository owner closes a milestone or cuts a release.
 
 ## Now: setup
 
-- [ ] [#1](https://github.com/rtorcato/rust-common/issues/1) Scaffold the workspace: tooling, CI, agent files, brand
+- [x] [#1](https://github.com/rtorcato/rust-common/issues/1) Scaffold the workspace: tooling, CI, agent files, brand
 
 ## Next
 
