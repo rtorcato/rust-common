@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="786" viewBox="0 0 1280 786" role="img" aria-label="rust-common — Rust crates for building CLIs and services quicker.">
+	<rect width="1280" height="786" fill="#0d1117"/>
+
+	<!-- Logo mark: brand/favicon.svg — edit that file to change it on every canvas. -->
+	<image href="favicon.svg" x="565" y="207" width="150" height="150"/>
+
+	<text x="640" y="463" text-anchor="middle" font-family="'Avenir Next', Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="76" letter-spacing="-1.8"><tspan fill="#e6edf3">rust-</tspan><tspan fill="#f97316">common</tspan></text>
+
+	<text text-anchor="middle" font-family="'Avenir Next', Inter, 'Helvetica Neue', Arial, sans-serif" font-weight="500" font-size="30" fill="#9ba6b8">
+		<tspan x="640" y="535">Rust crates for building CLIs</tspan>
+		<tspan x="640" y="579">and services quicker.</tspan>
+	</text>
+</svg>
