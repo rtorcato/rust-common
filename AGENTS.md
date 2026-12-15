@@ -1,13 +1,15 @@
 # rust-common
 
 Cargo workspace of small, focused crates for building CLIs and services. The
-Rust counterpart to js-common. Scaffold stage: no feature crates yet, nothing
-published.
+Rust counterpart to js-common. One crate, `rust-common`, with a module per
+cargo feature. Nothing published.
 
 ## Layout
 
-- One crate per concern under `crates/<name>/`. `crates/example` is a
-  placeholder that the first real crate replaces.
+- One crate, `crates/rust-common`, with each module behind a cargo feature of
+  the same name (`text`, and so on). New modules go in `src/<module>.rs` with a
+  `#[cfg(feature = "<module>")] pub mod <module>;` line in `lib.rs`. The crate
+  must build with `--no-default-features` and with `--all-features`.
 - Shared settings (edition, MSRV, licence, lints) live in the root `Cargo.toml`;
   members inherit them with `<key>.workspace = true` and `[lints] workspace = true`.
 - Standard library first. Adding a third-party dependency needs a stated reason

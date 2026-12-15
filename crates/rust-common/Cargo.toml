@@ -1,0 +1,19 @@
+[package]
+name = "rust-common"
+version = "0.0.0"
+description = "Small, dependency-free helpers for building CLIs and services, one cargo feature per module."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+# Each module sits behind its own feature. `default` enables the modules that
+# have no extra cost; turn it off to opt in module by module.
+default = ["text"]
+# Panic-free text helpers: truncate, mask, plural, printable.
+text = []
+
+[lints]
+workspace = true

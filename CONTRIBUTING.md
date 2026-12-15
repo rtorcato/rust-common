@@ -21,13 +21,18 @@ cargo test --workspace --all-features --locked
 cargo deny check
 ```
 
-## Adding a crate
+## Adding a module
 
-1. Create `crates/<name>/` with a `Cargo.toml` that inherits the workspace
-   settings (copy `crates/example/Cargo.toml`).
-2. Add crate docs, doc comments on every public item, and tests.
-3. Add a row to the crate table in `README.md`.
+1. Add `crates/rust-common/src/<module>.rs` and a cargo feature `<module>` in
+   `crates/rust-common/Cargo.toml`, with
+   `#[cfg(feature = "<module>")] pub mod <module>;` in `lib.rs`. Add the feature
+   to `default` only if it costs nothing.
+2. Add module docs, doc comments on every public item, tests and doc examples.
+3. Add a row to the module table in `README.md`.
 4. Prefer the standard library. If you add a dependency, explain why in the PR.
+
+Adding a whole new crate is rare. Copy `crates/rust-common/Cargo.toml` so it
+inherits the workspace settings.
 
 ## Commits and PRs
 
