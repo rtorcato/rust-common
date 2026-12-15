@@ -27,6 +27,7 @@ Modules of `rust-common` (each is a cargo feature of the same name):
 | Module | Feature | What it does |
 |---|---|---|
 | `text` | `text` (default) | Panic-free `truncate`, `mask`, `plural` and `printable` |
+| `env` | `env` (default) | Typed reads (`get`, `get_or`, `flag`), `require` and `is_ci` |
 
 ## Develop
 

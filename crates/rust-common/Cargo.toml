@@ -11,9 +11,11 @@ publish.workspace = true
 [features]
 # Each module sits behind its own feature. `default` enables the modules that
 # have no extra cost; turn it off to opt in module by module.
-default = ["text"]
+default = ["text", "env"]
 # Panic-free text helpers: truncate, mask, plural, printable.
 text = []
+# Typed environment reads: get, get_or, flag, require, is_ci.
+env = []
 
 [lints]
 workspace = true
