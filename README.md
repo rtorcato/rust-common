@@ -13,14 +13,20 @@
 Rust crates for building CLIs and services quicker: the Rust counterpart to
 [js-common](https://github.com/rtorcato/js-common).
 
-> **Scaffold.** The repo is set up (workspace, CI, agent files) but ships no
-> feature crates yet, and nothing is published. See [ROADMAP.md](ROADMAP.md).
+> **Early.** One crate, `rust-common`, with a cargo feature per module. Nothing
+> is published yet. See [ROADMAP.md](ROADMAP.md).
 
 ## Crates
 
 | Crate | Path | What it does |
 |---|---|---|
-| `example` | `crates/example` | Placeholder; the first real crate replaces it |
+| `rust-common` | `crates/rust-common` | Small, dependency-free helpers, one cargo feature per module |
+
+Modules of `rust-common` (each is a cargo feature of the same name):
+
+| Module | Feature | What it does |
+|---|---|---|
+| `text` | `text` (default) | Panic-free `truncate`, `mask`, `plural` and `printable` |
 
 ## Develop
 

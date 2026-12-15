@@ -12,5 +12,7 @@ Only the repository owner closes a milestone or cuts a release.
 
 ## Next
 
-Not decided yet. Which crates go in first, and how they are published, will be
-decided by the maintainer.
+- [x] [#5](https://github.com/rtorcato/rust-common/issues/5) `text` module: `truncate`, `mask`, `plural`, `printable`
+- [ ] [#4](https://github.com/rtorcato/rust-common/issues/4) Next module
+
+How the crate is published is not decided yet; the maintainer decides.
