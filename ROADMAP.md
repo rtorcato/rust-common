@@ -13,6 +13,6 @@ Only the repository owner closes a milestone or cuts a release.
 ## Next
 
 - [x] [#5](https://github.com/rtorcato/rust-common/issues/5) `text` module: `truncate`, `mask`, `plural`, `printable`
-- [ ] [#4](https://github.com/rtorcato/rust-common/issues/4) Next module
+- [x] [#4](https://github.com/rtorcato/rust-common/issues/4) `env` module: typed reads, `flag`, `require`, `is_ci`
 
 How the crate is published is not decided yet; the maintainer decides.

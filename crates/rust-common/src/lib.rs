@@ -5,6 +5,10 @@
 //! | Feature | Module | What it does |
 //! |---|---|---|
 //! | `text` (default) | [`text`] | Panic-free `truncate`, `mask`, `plural` and `printable` |
+//! | `env` (default) | [`env`] | Typed reads (`get`, `get_or`, `flag`), `require` and `is_ci` |
 
 #[cfg(feature = "text")]
 pub mod text;
+
+#[cfg(feature = "env")]
+pub mod env;
