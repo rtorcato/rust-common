@@ -72,7 +72,10 @@ pub fn plural<'a>(word: &'a str, count: u64, plural: Option<&'a str>) -> Cow<'a,
 }
 
 /// Drops control chars ([`char::is_control`], which includes ESC) so untrusted
-/// text can't inject terminal escape sequences.
+/// text can't inject terminal escape sequences. Also drops the bidi controls
+/// (U+061C, U+200E, U+200F, U+202A to U+202E, U+2066 to U+2069) and the
+/// invisible U+200B, U+2060 and U+FEFF, which can reorder or hide text in logs.
+/// U+200C and U+200D stay: scripts and emoji sequences need them.
 ///
 /// Only the ESC byte goes, so the rest of an escape sequence (`[31m`) stays as
 /// harmless visible text. Newlines and tabs are control chars and are dropped
@@ -87,10 +90,26 @@ pub fn plural<'a>(word: &'a str, count: u64, plural: Option<&'a str>) -> Cow<'a,
 /// ```
 #[must_use]
 pub fn printable(s: &str) -> Cow<'_, str> {
-    if !s.chars().any(char::is_control) {
+    if !s.chars().any(is_unprintable) {
         return Cow::Borrowed(s);
     }
-    Cow::Owned(s.chars().filter(|c| !c.is_control()).collect())
+    Cow::Owned(s.chars().filter(|c| !is_unprintable(*c)).collect())
+}
+
+/// Control chars, bidi controls and invisible zero-width chars.
+fn is_unprintable(c: char) -> bool {
+    c.is_control()
+        || matches!(
+            c,
+            '\u{061C}'
+                | '\u{200B}'
+                | '\u{200E}'
+                | '\u{200F}'
+                | '\u{202A}'..='\u{202E}'
+                | '\u{2060}'
+                | '\u{2066}'..='\u{2069}'
+                | '\u{FEFF}'
+        )
 }
 
 #[cfg(test)]
@@ -189,6 +208,21 @@ mod tests {
         assert_eq!(printable("\x1b[31mred\x1b[0m"), "[31mred[0m");
         assert!(!printable("a\x1bb\x07c\0d").contains(char::is_control));
         assert_eq!(printable("a\x1bb\x07c\0d"), "abcd");
+    }
+
+    #[test]
+    fn printable_drops_bidi_and_zero_width_chars() {
+        assert_eq!(
+            printable("a\u{202E}b\u{2066}c\u{200B}d\u{FEFF}e\u{2060}f"),
+            "abcdef"
+        );
+        assert_eq!(printable("x\u{200E}\u{200F}\u{061C}y"), "xy");
+    }
+
+    #[test]
+    fn printable_keeps_joiners() {
+        let s = "👨\u{200D}👩 a\u{200C}b";
+        assert!(matches!(printable(s), Cow::Borrowed(_)));
     }
 
     #[test]
